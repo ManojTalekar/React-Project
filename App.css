@@ -1,0 +1,250 @@
+/* ---------------------- */
+/* GLOBAL PAGE STYLING    */
+/* ---------------------- */
+
+body {
+  
+  font-size: 1.1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+
+  background: linear-gradient(135deg, #8396b6, #010713);
+  margin: 0;
+  padding: 0;
+  color: #1b1f30;
+
+  /* subtle background animation */
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* Animate the background gradient smoothly */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Center App Container */
+.App {
+  text-align: center;
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+  /* subtle fade-in + slide up */
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeSlideUp 0.8s forwards ease-out;
+  animation-delay: 0.3s;
+}
+
+/* fade in + slide up animation */
+@keyframes fadeSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------- */
+/* QUESTION – RESULT      */
+/* ---------------------- */
+
+.result {
+  margin-top: 25px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #6c5555;
+
+  /* subtle glow pulse */
+  animation: glowPulse 3s infinite ease-in-out;
+}
+
+/* glowing pulse */
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow: 0 0 8px #74ebd5, 0 0 20px #acb6e5;
+  }
+  50% {
+    text-shadow: 0 0 15px #74ebd5, 0 0 35px #acb6e5;
+  }
+}
+
+/* Remove default UL styles */
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------------------- */
+/* ANSWER OPTIONS         */
+/* ---------------------- */
+
+.options {
+  cursor: pointer;
+  padding: 14px 18px;
+  margin: 12px 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid #ffffff55;
+  font-size: 1.1rem;
+  color: #fff;
+
+  /* base transition */
+  transition: all 0.3s ease;
+
+  /* subtle shadow */
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.15);
+
+  /* entry animation */
+  opacity: 0;
+  transform: translateY(10px);
+  animation: optionFadeIn 0.5s forwards ease-out;
+}
+
+/* stagger the fade-in for options */
+.options:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.options:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.options:nth-child(3) {
+  animation-delay: 0.6s;
+}
+.options:nth-child(4) {
+  animation-delay: 0.8s;
+}
+
+@keyframes optionFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.options:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.07);
+  border-color: #fff;
+
+  /* glowing shadow on hover */
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+/* Selected state (matched to button style) */
+.selected,
+.btn-success.selected {
+  background: linear-gradient(to right, #74ebd5, #acb6e5) !important;
+  color: #000 !important;
+  border-color: #ffffffaa !important;
+  font-weight: bold;
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #74ebd5, 0 0 35px #acb6e5;
+}
+
+/* Disabled hover fix */
+.options:disabled,
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Smooth animations globally */
+* {
+  transition: all 0.25s ease;
+}
+
+/* ---------------------- */
+/* TIMER + BADGE SUPPORT  */
+/* ---------------------- */
+
+.timer-box {
+  font-size: 1.2rem;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  display: inline-block;
+  color: #fff;
+
+  /* pulse animation for urgency */
+  animation: pulseTimer 2s infinite ease-in-out;
+}
+
+.timer-warning {
+  background: rgba(255, 84, 84, 0.4) !important;
+  animation: pulseWarning 1.2s infinite ease-in-out;
+}
+
+@keyframes pulseTimer {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 20px rgb(244, 203, 203);
+  }
+}
+
+@keyframes pulseWarning {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 84, 84, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 84, 84, 1);
+  }
+}
+
+/* ---------------------- */
+/* BOOTSTRAP FIXES        */
+/* ---------------------- */
+
+/* Make Bootstrap cards transparent */
+.card {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #fff;
+  border: none !important;
+  border-radius: 14px;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+}
+
+.card-title {
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+}
+
+/* Improve button visibility on dark gradient */
+.btn-primary,
+.btn-success,
+.btn-outline-primary,
+.btn-outline-secondary {
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(116, 235, 213, 0.4);
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover {
+  box-shadow: 0 6px 25px rgba(116, 235, 213, 0.7);
+  transform: scale(1.05);
+}
